@@ -1,6 +1,6 @@
 {
   "name": "unimcp-core",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Universal MCP Core Package",
   "type": "module",
   "sideEffects": false,
@@ -9,21 +9,22 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
-      "require": "./dist/index.cjs",
-      "types": "./dist/index.d.ts"
+      "require": "./dist/index.cjs"
     },
     "./core": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
-      "require": "./dist/index.cjs",
-      "types": "./dist/index.d.ts"
+      "require": "./dist/index.cjs"
     },
     "./schema/*": "./dist/schema/*.json"
   },
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=18"
@@ -44,8 +45,9 @@
     "build": "npm run clean && tsup src/index.ts --format esm,cjs --dts --sourcemap",
     "postbuild": "node scripts/copy-schema.js",
     "lint": "eslint .",
+    "pretest": "npm run build",
     "test": "vitest run",
-    "prepublishOnly": "npm run build && npm test"
+    "prepublishOnly": "npm test"
   },
   "keywords": [
     "mcp",
@@ -58,7 +60,8 @@
   "author": "Mr. Cheng Sokdara",
   "license": "MIT",
   "dependencies": {
-    "ajv": "^8.17.1"
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.13.0",
